@@ -2,9 +2,11 @@ package numbers;
 
 import java.util.Scanner;
 
+
 public class PrimeCheck {
 
     static boolean checkPrime(int n){
+        // prime number - divide by 1 and itself other than that if it divides it is not prime
 
         if(n<=1){
            return false;
