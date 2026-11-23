@@ -3,7 +3,7 @@ package numbers;
 import java.util.Scanner;
 
 public class PalindromeNumber {
-
+      //A palindrome is something that reads the same forwards and backwards.
     static String isPalindrome(int n){
         int rev=0;
         int n1 = n;
