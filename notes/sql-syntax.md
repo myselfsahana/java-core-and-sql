@@ -9,7 +9,10 @@
 # Select the database:
    USE database
 
-   SHOW CREATE TABLE employee;
+# To see all tables in Database
+
+   SHOW TABLES;
+   SHOW TABLES FROM practice;   
 
 # CREATE TABLE syntax
 
@@ -71,3 +74,94 @@ INSERT INTO table_name VALUES
 
 ALTER TABLE child_table
 ADD FOREIGN KEY (column_name) REFERENCES parent_table(column_name);
+
+# Syntax for OR condition
+
+SELECT * FROM table_name
+WHERE condition1 OR condition2;
+
+## Dates
+
+- Format: `'YYYY-MM-DD'` (always in single quotes)
+- Example: `'2021-01-01'` = 1 January 2021
+
+### Date range
+
+**Option 1: BETWEEN** (includes both start and end)
+```sql
+SELECT * FROM table_name
+WHERE column BETWEEN 'start_date' AND 'end_date';
+```
+
+**Option 2: Comparison operators**
+```sql
+SELECT * FROM table_name
+WHERE column >= 'start_date' AND column <= 'end_date';
+```
+
+Both give the same result.
+
+## NULL (no value)
+
+- NULL = no value at all (works for numbers, text, dates)
+- `0` is a number, `''` is empty text, NULL is nothing
+
+### Check for NULL
+```sql
+SELECT * FROM table_name
+WHERE column_name IS NULL;
+```
+
+### Check for NOT NULL
+```sql
+SELECT * FROM table_name
+WHERE column_name IS NOT NULL;
+```
+
+### ⚠️ Common mistake
+| Query | Result |
+|---|---|
+| `WHERE column = NULL` | ❌ Always 0 rows (no error) |
+| `WHERE column IS NULL` | ✅ Correct |
+
+
+## LIMIT (only first N rows)
+
+```sql
+SELECT * FROM table_name
+ORDER BY column DESC
+LIMIT number;
+```
+
+- LIMIT always goes at the **end**
+- Use with ORDER BY to get "top N" (e.g. top 3 salaries)
+
+### Order of keywords
+```
+SELECT → FROM → WHERE → ORDER BY → LIMIT
+```
+
+## Range: include vs exclude
+
+| Want | Use |
+|---|---|
+| Include both ends | `BETWEEN 50000 AND 70000` or `>= 50000 AND <= 70000` |
+| Exclude both ends | `> 50000 AND < 70000` |
+| Include only start | `>= 50000 AND < 70000` |
+
+- BETWEEN works for numbers (no quotes) and dates (with quotes)
+
+## DISTINCT (remove duplicates)
+
+```sql
+SELECT DISTINCT column_name FROM table_name;
+```
+
+- DISTINCT goes right after SELECT
+- Shows each value only once
+- NULL is also shown once (counted as a value in DISTINCT)
+
+## Ties in top-N
+- `LIMIT 3` may cut off rows with the same value
+- Add a tie-breaker: `ORDER BY salary DESC, name ASC`
+
