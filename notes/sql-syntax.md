@@ -165,3 +165,55 @@ SELECT DISTINCT column_name FROM table_name;
 - `LIMIT 3` may cut off rows with the same value
 - Add a tie-breaker: `ORDER BY salary DESC, name ASC`
 
+## GROUP BY
+
+**GROUP BY = make groups. COUNT/SUM/AVG = calculate for each group.**
+
+Example: "How many employees in each department?"
+1. Put same dept_id together (GROUP BY)
+2. Count each group (COUNT)
+
+```
+1    → Amit, Priya, Anil   → 3
+2    → Arjun, Kavya        → 2
+3    → Sneha, Rahul        → 2
+4    → Ankita, Ravi        → 2
+NULL → Divya               → 1
+```
+
+### Syntax
+```sql
+SELECT group_column, FUNCTION(column)
+FROM table_name
+GROUP BY group_column;
+```
+
+### Aggregate functions
+| Function | Calculates |
+|---|---|
+| `COUNT(*)` | Number of rows |
+| `SUM(column)` | Total |
+| `AVG(column)` | Average |
+| `MAX(column)` | Highest |
+| `MIN(column)` | Lowest |
+
+### Rules
+1. SELECT can have only: the grouped column + aggregate functions
+    - ✅ `SELECT dept_id, COUNT(*) ... GROUP BY dept_id`
+    - ❌ `SELECT dept_id, name ... GROUP BY dept_id` (many names per group)
+2. One group = one row in result
+3. NULL forms its own group
+4. WHERE filters rows **before** grouping
+5. HAVING filters groups **after** grouping (e.g. `HAVING COUNT(*) > 2`)
+6. Can sort by result: `ORDER BY COUNT(*) DESC`
+
+### Order of keywords
+```
+SELECT → FROM → WHERE → GROUP BY → HAVING → ORDER BY → LIMIT
+```
+
+### Without vs with GROUP BY
+| Query | Result |
+|---|---|
+| `SELECT COUNT(*) FROM employee;` | 1 row → total count |
+| `SELECT dept_id, COUNT(*) FROM employee GROUP BY dept_id;` | 1 row per department |
