@@ -1,13 +1,15 @@
 # Java Notes
 
+---
+
 ## JDK, JRE, JVM
 
 ### Full forms
-| Short | Full form |
-|---|---|
-| JDK | Java Development Kit |
-| JRE | Java Runtime Environment |
-| JVM | Java Virtual Machine |
+| Short | Full form                |
+|-------|--------------------------|
+| JDK   | Java Development Kit     |
+| JRE   | Java Runtime Environment |
+| JVM   | Java Virtual Machine     |
 
 ### Meaning
 - **JDK** – Software kit used to **develop** Java applications. Contains JRE + development tools.
@@ -30,13 +32,13 @@ JVM = Executes Bytecode
 - Write, compile and run Java programs
 - Provides tools:
 
-| Tool | Purpose |
-|---|---|
-| `javac` | Compiler: `.java` → `.class` (bytecode) |
-| `java` | Starts the JVM to run a program |
-| `jar` | Packages classes into a `.jar` file |
-| `javadoc` | Creates documentation |
-| `jdb` | Debugger |
+| Tool      | Purpose                                 |
+|-----------|-----------------------------------------|
+| `javac`   | Compiler: `.java` → `.class` (bytecode) |
+| `java`    | Starts the JVM to run a program         |
+| `jar`     | Packages classes into a `.jar` file     |
+| `javadoc` | Creates documentation                   |
+| `jdb`     | Debugger                                |
 
 - Used by: **Developers**
 
@@ -62,12 +64,12 @@ JVM = Executes Bytecode
 ---
 
 ### Summary table
-| | JDK | JRE | JVM |
-|---|---|---|---|
-| Purpose | Develop + compile + run | Run | Execute bytecode |
-| Contains | JRE + tools | JVM + libraries | ClassLoader, Interpreter, JIT, GC |
-| Has `javac`? | ✅ | ❌ | ❌ |
-| Used by | Developers | End users | Inside JRE |
+|              | JDK                     | JRE             | JVM                               |
+|--------------|-------------------------|-----------------|-----------------------------------|
+| Purpose      | Develop + compile + run | Run             | Execute bytecode                  |
+| Contains     | JRE + tools             | JVM + libraries | ClassLoader, Interpreter, JIT, GC |
+| Has `javac`? | ✅                      | ❌              | ❌                                |
+| Used by      | Developers              | End users       | Inside JRE                        |
 
 ---
 
@@ -97,6 +99,8 @@ source   compile   bytecode   run
     - **Execution Engine** → Interpreter (line by line) + JIT (fast machine code for repeated code)
     - **Memory** → Stack (methods, local variables), Heap (objects), Garbage Collector (removes unused objects)
 5. **Output**
+
+---
 
 ## Variables
 
@@ -132,7 +136,7 @@ int age = 25;   // both
 | Modifiers     | Only `final` allowed | public, private, final, etc. | public, private, final, etc.     |
 | Example       | `int hours = 8;`     | `String name;`               | `static String company = "TCS";` |
 
-
+---
 
 ## Data Types
 
@@ -190,6 +194,7 @@ int age = 25;   // both
 | boolean                | false    |
 | String / objects       | null     |
 
+---
 
 ## Type Casting
 
@@ -305,7 +310,7 @@ int a = 5, b = 2;
 a / b               // 2   (int ÷ int, .5 lost)
 (double) a / b      // 2.5 (cast first, then divide) ✅
 (double) (a / b)    // 2.0 (divide first, then cast) ❌
-5.0 / 2             // 2.5 (5.0 is already double)
+        5.0 / 2             // 2.5 (5.0 is already double)
 ```
 
 **Remember:** cast **before** dividing, not after
