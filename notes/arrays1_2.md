@@ -126,3 +126,5 @@ int[][] jagged = { {1, 2}, {3, 4, 5}, {6} };
 - Print array? → `Arrays.toString(arr)`
 - Jagged array? → 2D array with rows of different length
 - `length` vs `length()`? → array vs String
+
+
